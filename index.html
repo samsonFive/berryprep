@@ -34,14 +34,56 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
 #header-top .note{font-size:11px;color:#9ca3af;margin-top:1px;}
 /* Hide the note on very narrow screens to save vertical space */
 @media(max-width:480px){#header-top .note{display:none;}}
-#tab-nav{overflow-x:auto;white-space:nowrap;padding:0 8px;
+/* Tab nav wrapper — allows fade-hint overlay */
+#tab-nav-wrap{position:relative;}
+/* Right-fade hint — visible only when nav overflows (narrow screens) */
+#tab-nav-wrap::after{
+  content:'';
+  pointer-events:none;
+  position:absolute;
+  top:0;right:0;bottom:0;
+  width:40px;
+  background:linear-gradient(to right,transparent,var(--header));
+  transition:opacity .2s;
+}
+/* Hide fade hint on wide screens where tabs wrap and nothing is hidden */
+@media(min-width:900px){#tab-nav-wrap::after{display:none;}}
+
+/* --- MOBILE / TABLET: horizontal scroll row --- */
+#tab-nav{
+  overflow-x:auto;
+  white-space:nowrap;
+  padding:0 8px;
   -webkit-overflow-scrolling:touch;
   overscroll-behavior-x:contain;
-  scrollbar-width:none;}
+  scrollbar-width:none;
+}
 #tab-nav::-webkit-scrollbar{display:none;}
-#tab-nav a{display:inline-block;padding:9px 12px;font-size:12px;font-weight:600;color:#d1d5db;text-decoration:none;border-bottom:3px solid transparent;transition:color .2s,border-color .2s;letter-spacing:0.02em;
-  /* prevent text selection while swiping */
-  -webkit-user-select:none;user-select:none;}
+
+/* --- DESKTOP (≥900px): wrap to multiple rows, no scroll needed --- */
+@media(min-width:900px){
+  #tab-nav{
+    overflow-x:visible;
+    white-space:normal;
+    display:flex;
+    flex-wrap:wrap;
+    padding:2px 8px 0;
+    gap:0;
+  }
+}
+
+#tab-nav a{
+  display:inline-block;
+  padding:8px 11px;
+  font-size:12px;
+  font-weight:600;
+  color:#d1d5db;
+  text-decoration:none;
+  border-bottom:3px solid transparent;
+  transition:color .2s,border-color .2s;
+  letter-spacing:0.02em;
+  -webkit-user-select:none;user-select:none;
+}
 #tab-nav a:hover,#tab-nav a:active{color:#fff;}
 #tab-nav a.active{color:#fff;border-bottom-color:var(--accent);}
 
@@ -128,6 +170,170 @@ ul.bullets li,ol.numbered li{margin-bottom:6px;}
 /* SECTION NAV HIGHLIGHT */
 .section:target .section-header{color:var(--accent);}
 
+/* ── SSCANR SECTION STYLES ── */
+/* Letter grid: 7 large letter cards in a row on wide, 2-col on tablet, 1-col on phone */
+.sscanr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:20px;}
+@media(min-width:900px){.sscanr-grid{grid-template-columns:repeat(7,1fr);gap:10px;}}
+
+.sscanr-letter-card{
+  border-radius:10px;
+  padding:14px 12px 12px;
+  border:1px solid var(--border);
+  position:relative;
+  background:#fff;
+}
+.sscanr-letter{
+  display:block;
+  font-size:36px;
+  font-weight:800;
+  line-height:1;
+  margin-bottom:4px;
+  letter-spacing:-1px;
+}
+.sscanr-word{
+  display:block;
+  font-size:10px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--soft);
+  margin-bottom:6px;
+}
+.sscanr-tagline{font-size:12px;color:var(--text);line-height:1.45;}
+
+/* Color-coding each letter */
+.sscanr-s1{border-top:4px solid #7c3aed;}.sscanr-s1 .sscanr-letter{color:#7c3aed;}
+.sscanr-s2{border-top:4px solid #2563eb;}.sscanr-s2 .sscanr-letter{color:#2563eb;}
+.sscanr-sig{border-top:4px solid #0891b2;}.sscanr-sig .sscanr-letter{color:#0891b2;}
+.sscanr-c{border-top:4px solid #059669;}.sscanr-c .sscanr-letter{color:#059669;}
+.sscanr-a{border-top:4px solid var(--accent);}.sscanr-a .sscanr-letter{color:var(--accent);}
+.sscanr-n{border-top:4px solid #db2777;}.sscanr-n .sscanr-letter{color:#db2777;}
+.sscanr-r{border-top:4px solid var(--accent2);}.sscanr-r .sscanr-letter{color:var(--accent2);}
+
+/* Component detail cards */
+.sscanr-component{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:16px 20px;
+  margin-bottom:14px;
+  border-left:5px solid #e5e7eb;
+}
+.sscanr-component.s1{border-left-color:#7c3aed;}
+.sscanr-component.s2{border-left-color:#2563eb;}
+.sscanr-component.sig{border-left-color:#0891b2;}
+.sscanr-component.c{border-left-color:#059669;}
+.sscanr-component.a{border-left-color:var(--accent);}
+.sscanr-component.n{border-left-color:#db2777;}
+.sscanr-component.r{border-left-color:var(--accent2);}
+
+.sscanr-component-header{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  margin-bottom:8px;
+}
+.sscanr-component-letter{
+  font-size:24px;
+  font-weight:800;
+  line-height:1;
+}
+.s1 .sscanr-component-letter{color:#7c3aed;}
+.s2 .sscanr-component-letter{color:#2563eb;}
+.sig .sscanr-component-letter{color:#0891b2;}
+.c  .sscanr-component-letter{color:#059669;}
+.a  .sscanr-component-letter{color:var(--accent);}
+.n  .sscanr-component-letter{color:#db2777;}
+.r  .sscanr-component-letter{color:var(--accent2);}
+
+.sscanr-component-title{
+  font-size:15px;
+  font-weight:700;
+  color:var(--header);
+}
+.sscanr-example{
+  background:#f8fafc;
+  border-radius:6px;
+  padding:8px 12px;
+  margin-top:8px;
+  font-size:13px;
+  color:var(--soft);
+  font-style:italic;
+  border-left:3px solid #e2e8f0;
+}
+.sscanr-example strong{color:var(--text);font-style:normal;}
+
+/* Elevator pitch box */
+.sscanr-pitch{
+  background:linear-gradient(135deg,#1e0a14 0%,#2b0b1e 60%,#3b1230 100%);
+  border-radius:12px;
+  padding:22px 24px;
+  margin-bottom:18px;
+  color:#f9fafb;
+}
+.sscanr-pitch-label{
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  color:var(--accent);
+  margin-bottom:10px;
+}
+.sscanr-pitch p{color:#e5e7eb;margin-bottom:8px;font-size:15px;line-height:1.65;}
+.sscanr-pitch p:last-child{margin-bottom:0;}
+.sscanr-pitch .pitch-line{
+  display:flex;
+  gap:8px;
+  margin:5px 0;
+  align-items:flex-start;
+  font-size:14px;
+  line-height:1.5;
+}
+.sscanr-pitch .pitch-badge{
+  flex-shrink:0;
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:0.05em;
+  background:rgba(255,255,255,0.12);
+  border-radius:4px;
+  padding:2px 7px;
+  margin-top:1px;
+  color:#fff;
+  white-space:nowrap;
+}
+.sscanr-pitch .pitch-text{color:#d1d5db;}
+
+/* Canvas link button */
+.sscanr-canvas-block{
+  background:#eff6ff;
+  border:2px solid #2563eb;
+  border-radius:10px;
+  padding:18px 22px;
+  margin-bottom:16px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+@media(min-width:600px){.sscanr-canvas-block{flex-direction:row;align-items:center;justify-content:space-between;}}
+.sscanr-canvas-block p{margin-bottom:0;color:var(--text);font-size:14px;}
+.sscanr-canvas-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:#2563eb;
+  color:#fff;
+  font-weight:700;
+  font-size:14px;
+  padding:10px 20px;
+  border-radius:8px;
+  text-decoration:none;
+  white-space:nowrap;
+  flex-shrink:0;
+  transition:background .15s;
+}
+.sscanr-canvas-btn:hover{background:#1d4ed8;}
+
 /* Prevent long words/URLs from breaking layout */
 p,li,td{overflow-wrap:break-word;word-break:break-word;}
 
@@ -144,6 +350,7 @@ em{font-style:italic;}
     <div class="role">Driscoll's Global CI Manager — Intelligence Dossier</div>
     <div class="note">Full prep resource · Tap tabs to navigate · Optimized for iPad</div>
   </div>
+  <div id="tab-nav-wrap">
   <nav id="tab-nav">
     <a href="#screen-aid">1 Screen Aid</a>
     <a href="#executive-overview">2 Executive Overview</a>
@@ -160,7 +367,9 @@ em{font-style:italic;}
     <a href="#questions-to-ask">13 Questions to Ask</a>
     <a href="#narratives">14 Narratives &amp; 90 Days</a>
     <a href="#ci-intel">15 CI Interview Intel</a>
+    <a href="#sscanr">16 SSCANR OS</a>
   </nav>
+  </div>
 </div>
 
 <div class="page-body">
@@ -2080,6 +2289,158 @@ em{font-style:italic;}
 <p>Have a concrete, structured 30/60/90 day approach ready — see Tab 14 for the full version.</p>
 </div>
 </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- TAB 16: SSCANR — THE SCANNER INTELLIGENCE OS -->
+<!-- ============================================================ -->
+<section class="section" id="sscanr">
+<div class="section-header">16 · SSCANR: The Scanner Intelligence OS</div>
+
+<!-- LETTER OVERVIEW GRID -->
+<div class="sscanr-grid">
+  <div class="sscanr-letter-card sscanr-s1">
+    <span class="sscanr-letter">S</span>
+    <span class="sscanr-word">Scope &amp; Strategy</span>
+    <span class="sscanr-tagline">Define the decisions that actually matter before collecting a single data point.</span>
+  </div>
+  <div class="sscanr-letter-card sscanr-s2">
+    <span class="sscanr-letter">S</span>
+    <span class="sscanr-word">Sources</span>
+    <span class="sscanr-tagline">Map every feed we listen to — retail, consumer, competitor, agronomy, and patents.</span>
+  </div>
+  <div class="sscanr-letter-card sscanr-sig">
+    <span class="sscanr-letter">S</span>
+    <span class="sscanr-word">Signals</span>
+    <span class="sscanr-tagline">Tune the system to the specific patterns that reveal competitive and consumer movement.</span>
+  </div>
+  <div class="sscanr-letter-card sscanr-c">
+    <span class="sscanr-letter">C</span>
+    <span class="sscanr-word">Collection</span>
+    <span class="sscanr-tagline">Always-on ingestion, normalization, and tagging against a shared berry ontology.</span>
+  </div>
+  <div class="sscanr-letter-card sscanr-a">
+    <span class="sscanr-letter">A</span>
+    <span class="sscanr-word">Analysis</span>
+    <span class="sscanr-tagline">AI + analysts cluster patterns, correlate across data types, and surface early warnings.</span>
+  </div>
+  <div class="sscanr-letter-card sscanr-n">
+    <span class="sscanr-letter">N</span>
+    <span class="sscanr-word">Navigation</span>
+    <span class="sscanr-tagline">A berry knowledge graph and natural-language interface for anyone to explore intelligence.</span>
+  </div>
+  <div class="sscanr-letter-card sscanr-r">
+    <span class="sscanr-letter">R</span>
+    <span class="sscanr-word">Recommendations</span>
+    <span class="sscanr-tagline">Clear, confidence-weighted options — accelerate, deprioritize, or watch — tied back to Scope.</span>
+  </div>
+</div>
+
+<!-- 16.1 OVERVIEW -->
+<div class="sub-header">16.1 Overview and Intent</div>
+<div class="card">
+  <p>SSCANR — <strong>Scope &amp; Strategy, Sources, Signals, Collection, Analysis, Navigation, Recommendations</strong> — is an original framework for building a consumer and competitive intelligence operating system purpose-built for AI-native environments. It evolves the classic Intelligence Cycle and OODA Loop in one deliberate direction: from a linear, analyst-driven workflow into a continuously learning system where data ingestion, pattern detection, and knowledge navigation are automated, while human judgment governs what decisions get made and what options are surfaced to leaders. The result is less a report cadence and more a living infrastructure — one that compounds in value over time as outcomes feed back into how signals are prioritized and which sources earn prominence.</p>
+  <p>SSCANR is especially well-suited to Driscoll's for three structural reasons. First, the company's global footprint — 22+ countries, hundreds of independent growers, and a multi-region retailer landscape — generates more consumer, competitive, and agronomic signal than any team can manually process. Second, the 5–7 year variety innovation pipeline means the most consequential intelligence is not about what is happening at shelf today, but about what consumer and competitive dynamics are emerging now that will shape breeding and launch decisions three to five years out. Third, the interdependence of consumer insight, competitive genetics moves, and R&D investment choices means intelligence cannot sit in siloed reports — it must be navigable, connectable, and decision-ready across functions and time zones simultaneously. SSCANR is the operating architecture that makes that possible.</p>
+</div>
+
+<!-- 16.2 COMPONENTS -->
+<div class="sub-header">16.2 The SSCANR Components</div>
+
+<div class="sscanr-component s1">
+  <div class="sscanr-component-header">
+    <span class="sscanr-component-letter">S</span>
+    <span class="sscanr-component-title">Scope &amp; Strategy — Define the decisions that must be served</span>
+  </div>
+  <p>Scope &amp; Strategy is the foundation that keeps everything downstream focused and non-wasteful. Before any source is tapped or any signal is defined, the intelligence function must answer: which specific decisions does this system exist to inform? In practice, this means sitting with R&amp;D leadership, commercial teams, and regional business units to surface the few questions that are genuinely high-stakes and time-sensitive — and then designing the rest of SSCANR backward from those questions, not forward from available data. Scope also defines update frequency: a portfolio decision happening every 18 months requires different intelligence rhythm than a quarterly retailer category review.</p>
+  <div class="sscanr-example"><strong>Driscoll's examples:</strong> "Where is demand for premium-tier berries growing fastest, and which regional markets should anchor the next Sweetest Batch rollout?" · "Which proprietary blueberry varieties are best positioned for 2027 commercial launch given emerging consumer preferences for texture and snackability?" · "How quickly is the freeze-dried berry format scaling in North America, and should it inform our R&amp;D concept pipeline?"</div>
+</div>
+
+<div class="sscanr-component s2">
+  <div class="sscanr-component-header">
+    <span class="sscanr-component-letter">S</span>
+    <span class="sscanr-component-title">Sources — Map every feed we listen to</span>
+  </div>
+  <p>Sources are where the intelligence system listens — the organized inventory of external and internal data streams that feed the rest of the pipeline. Getting Sources right means being deliberate about coverage and honest about gaps: a CI function that monitors competitor press releases but ignores patent filings or grower adoption data will systematically miss the signals that matter most in a genetics-driven category. The Sources layer is also where governance decisions live — which sources are primary versus confirmatory, how often each is refreshed, and who is responsible for maintaining each feed. Sources are not static; they are curated over time as the system learns which inputs proved predictive of important outcomes.</p>
+  <div class="sscanr-example"><strong>Driscoll's source architecture includes:</strong> Retailer POS and syndicated panel data (Nielsen/Circana) for volume, pricing, and format trends · Consumer survey and sensory research panels for preference and occasion data · Patent filings and plant variety registration databases (USPP, CPVO) for competitor genetics monitoring · Competitor digital assets and trade press (The Packer, FreshPlaza, ProduceReport) · Internal R&amp;D trial data, sensory wheel outputs, and grower performance reporting · Agronomy and field data from regional teams · Academic literature and conference proceedings from berry breeding programs.</div>
+</div>
+
+<div class="sscanr-component sig">
+  <div class="sscanr-component-header">
+    <span class="sscanr-component-letter">S</span>
+    <span class="sscanr-component-title">Signals — Define what movement looks like before it becomes obvious</span>
+  </div>
+  <p>Signals are distinct from Sources: a source is a data stream, while a signal is a specific pattern we have decided in advance is meaningful. This distinction is intentional and operationally important — it forces the team to pre-define what they are looking for rather than mining for patterns post-hoc, which reduces confirmation bias and ensures the system can be automated. A well-defined signal is tunable: its sensitivity threshold, time horizon, and geographic scope can be adjusted as market conditions evolve. In a berry intelligence context, meaningful signals are often convergences — two or more independent data streams pointing in the same direction before the trend becomes visible at shelf, which is precisely when the intelligence has strategic leverage.</p>
+  <div class="sscanr-example"><strong>Driscoll's signal examples:</strong> Acceleration in "berries + gut health" content creation across consumer media, search, and social simultaneously · New premium pack-size introductions by a primary competitor in a target retailer channel · A pattern of new blueberry variety trial registrations concentrated in a specific growing region · Emergence of freeze-dried berry SKUs in adjacent better-for-you snack categories · Kids' snack repositioning claims (portability, mess-free, lunch-box ready) appearing across multiple berry brands in the same quarter.</div>
+</div>
+
+<div class="sscanr-component c">
+  <div class="sscanr-component-header">
+    <span class="sscanr-component-letter">C</span>
+    <span class="sscanr-component-title">Collection — Always-on ingestion and normalization</span>
+  </div>
+  <p>Collection is the infrastructure layer that makes the intelligence OS durable rather than dependent on heroic manual effort. It encompasses automated ingestion from source feeds, normalization into consistent data structures, and tagging against a shared berry ontology — a controlled vocabulary that organizes information by variety, format, claim type, region, channel, and competitive entity so that signals from fundamentally different sources can be compared, correlated, and searched. Without a robust Collection layer, analysis becomes ad hoc and non-repeatable; with it, analysts can focus on interpretation rather than data assembly. Collection also enforces data hygiene: provenance tracking, update cadence, and quality flags that allow confidence levels to be attached to signals upstream of analysis.</p>
+  <div class="sscanr-example"><strong>Driscoll's Collection design:</strong> Automated ingestion of patent RSS feeds, trade press, and retailer category data on defined cadences · Survey and sensory panel data ingested via standardized schema into the shared ontology · All items tagged against a berry ontology (variety × format × claim × region/channel) that enables cross-source correlation · Internal field and trial data normalized into the same schema so agronomic performance and consumer preference can be directly compared · Manual escalation pathway for time-sensitive signals flagged by regional teams.</div>
+</div>
+
+<div class="sscanr-component a">
+  <div class="sscanr-component-header">
+    <span class="sscanr-component-letter">A</span>
+    <span class="sscanr-component-title">Analysis — Human-AI collaboration to convert pattern into insight</span>
+  </div>
+  <p>Analysis is where the intelligence system earns its strategic value. AI handles clustering, cross-source correlation, trend weighting, and early-warning generation at a speed and scale no analyst team can replicate manually; human analysts provide domain judgment, ethical framing, confidence calibration, and the storytelling required to make findings decision-ready for leadership. The most important output of Analysis is not a finding in isolation — it is the implication: what does this pattern mean for a specific decision that is live or approaching? Analysis in a long-cycle R&amp;D environment also requires explicit horizon management, distinguishing short-term tactical signals (quarterly retailer moves) from long-lead strategic signals (convergence around a new consumption occasion that will shape the 2028 breeding slate). Critically, Analysis includes a feedback loop: as decisions are made and outcomes are observed, the system learns which signals proved predictive and adjusts weighting accordingly — making the intelligence OS continuously more accurate over time.</p>
+  <div class="sscanr-example"><strong>Analysis in action:</strong> Convergence detection across consumer search trends, sensory research, and clinical literature simultaneously pointing toward "berries + gut microbiome" generates an early-warning flag 18 months before the pattern appears in retail assortment data · Correlation between R&amp;D trial sensory scores for a specific blueberry variety and consumer preference ratings from panel data enables a prioritization recommendation before commercial launch · Outcome of a premium positioning decision in Germany feeds back into how strongly European premium-tier signals are weighted in the next analysis cycle.</div>
+</div>
+
+<div class="sscanr-component n">
+  <div class="sscanr-component-header">
+    <span class="sscanr-component-letter">N</span>
+    <span class="sscanr-component-title">Navigation — A knowledge graph and interface for intelligence exploration</span>
+  </div>
+  <p>Navigation is the UX and knowledge architecture layer — how people actually find, interrogate, and connect intelligence rather than waiting for a report to arrive. A well-designed Navigation layer transforms the intelligence OS from a push system (reports distributed on a schedule) into a pull system where any stakeholder — a breeder in Watsonville, a regional commercial lead in Europe, an executive preparing for a category review — can query the system in natural language and explore connections across the full intelligence corpus. The underlying structure is a berry knowledge graph: nodes representing varieties, formats, claims, brands, regions, channels, and consumer segments, connected by typed relationships that encode what the system knows about how these entities relate and co-occur. Navigation does not replace synthesis or editorial judgment — it extends reach, reduces discovery latency, and surfaces connections that would otherwise require bespoke analyst requests.</p>
+  <div class="sscanr-example"><strong>Navigation in practice:</strong> A breeder asks "What do consumers in Europe say about blueberry texture relative to competing varieties currently in trial?" and navigates from consumer sensory data to competitor variety registrations to regional panel data within a single interface · A commercial lead starts from "kids' berry snacks in Europe" and follows graph edges to formats, health claims, competitor brands, and internal concept candidates that share ontology tags — surfacing a connection that would have required three separate research requests under the old model.</div>
+</div>
+
+<div class="sscanr-component r">
+  <div class="sscanr-component-header">
+    <span class="sscanr-component-letter">R</span>
+    <span class="sscanr-component-title">Recommendations — Clear options, explicit confidence, traceable back to Scope</span>
+  </div>
+  <p>Recommendations are the output layer where intelligence becomes accountable. A good Recommendation in the SSCANR model is not a finding dressed up as advice — it is a structured option with an explicit confidence level, a specific decision context it addresses (traceable back to Scope &amp; Strategy), and a clear articulation of the evidence converging in its support. Recommendations are presented as a set of options — accelerate, deprioritize, or watch — because intelligence rarely produces binary certainty, and framing options with confidence levels respects both the strategic judgment of leadership and the honest limits of the underlying data. The discipline of tracing every recommendation back to a defined Scope question also serves as an internal quality gate: if a finding cannot be connected to a decision that matters, it belongs in the archive, not the briefing.</p>
+  <div class="sscanr-example"><strong>Driscoll's Recommendation examples:</strong> "Accelerate development of a freeze-dried blueberry snack concept targeting kids' lunchbox occasion in North America — high confidence, based on converging consumer search growth (+340% YoY), competitor SKU launches in adjacent better-for-you snack categories, and strong sensory trial scores for two candidate blueberry varieties." · "Deprioritize juice-blend format extensions in Western Europe — moderate confidence — consumer preference data and retailer assortment trends both point away from liquid berry formats toward whole-fruit and dried." · "Watch: premium strawberry tiering in Germany — early-stage signal, low confidence, but brand launch activity and retailer category review timing warrant quarterly monitoring over the next 18 months."</div>
+</div>
+
+<!-- 16.3 ELEVATOR PITCH -->
+<div class="sub-header">16.3 SSCANR Elevator Pitch — Interview-Ready</div>
+
+<div class="sscanr-pitch">
+  <div class="sscanr-pitch-label">⚡ 60–90 Second Spoken Pitch · Use Verbatim or Adapt</div>
+  <p>"I call it SSCANR — The Scanner — and it's the framework I'd bring to Driscoll's for building a true intelligence operating system, not just a reporting cadence. The core idea is that great competitive and consumer intelligence doesn't live in a series of periodic reports. It lives in a continuously learning system that ingests signal, surfaces patterns early, and delivers clear options to decision-makers. Each letter defines a distinct layer:"</p>
+  <div class="pitch-line"><span class="pitch-badge" style="background:#7c3aed;">S</span><span class="pitch-text"><strong style="color:#f3f4f6;">Scope &amp; Strategy</strong> — ruthlessly defining the few decisions that actually matter, like premium positioning choices and variety bets, before a single data point is collected.</span></div>
+  <div class="pitch-line"><span class="pitch-badge" style="background:#2563eb;">S</span><span class="pitch-text"><strong style="color:#f3f4f6;">Sources</strong> — mapping the retailer, consumer, competitor, patent, and agronomy feeds we monitor continuously, and being deliberate about coverage and gaps.</span></div>
+  <div class="pitch-line"><span class="pitch-badge" style="background:#0891b2;">S</span><span class="pitch-text"><strong style="color:#f3f4f6;">Signals</strong> — the specific patterns we pre-define and tune the system to detect, so we see emerging moves before they become obvious at shelf.</span></div>
+  <div class="pitch-line"><span class="pitch-badge" style="background:#059669;">C</span><span class="pitch-text"><strong style="color:#f3f4f6;">Collection</strong> — the automated ingestion and normalization layer that makes everything talk to a shared berry ontology: variety, format, claim, region, and channel.</span></div>
+  <div class="pitch-line"><span class="pitch-badge" style="background:#f97316;">A</span><span class="pitch-text"><strong style="color:#f3f4f6;">Analysis</strong> — AI plus analysts working in tandem to cluster patterns, correlate consumer, retail, and R&amp;D data, and generate early warnings before they become consensus knowledge.</span></div>
+  <div class="pitch-line"><span class="pitch-badge" style="background:#db2777;">N</span><span class="pitch-text"><strong style="color:#f3f4f6;">Navigation</strong> — a berry knowledge graph and natural-language interface so any stakeholder — breeder, regional lead, or executive — can explore intelligence rather than waiting for a scheduled report.</span></div>
+  <div class="pitch-line"><span class="pitch-badge" style="background:#b91c1c;">R</span><span class="pitch-text"><strong style="color:#f3f4f6;">Recommendations</strong> — clear, confidence-weighted options tied back to the original Scope: accelerate this concept, deprioritize that format, watch this competitive signal closely.</span></div>
+  <p style="margin-top:12px;">"What makes this an OS rather than a workflow is the feedback loop: every decision and its outcome feeds back into how signals are weighted and which sources earn prominence. Over time, the system gets smarter about what actually predicts the future of the berry category — and so does everyone who uses it."</p>
+</div>
+
+<!-- 16.4 CANVAS -->
+<div class="sub-header">16.4 SSCANR Canvas — Lean Canvas for Intelligence Design</div>
+<div class="card">
+  <p>The SSCANR Canvas is a one-page, Lean Canvas–style worksheet that makes the framework teachable, repeatable, and immediately applicable to any specific intelligence question, category, or region. Rather than requiring a full program build to apply SSCANR, the Canvas gives any team a structured surface for working through all seven components in a single sitting — whether for a quarterly competitive review, a new market entry question, or a variety launch decision.</p>
+  <p>The left side of the Canvas defines and contextualizes each SSCANR component with Driscoll's and berry-specific examples, serving as a reference layer that grounds the framework in operational reality rather than theory. The right side is a fillable worksheet where a team populates each layer for a specific scope — for example, "Blueberries in North America, premium positioning" — walking through: which decisions we are informing, which sources we will monitor, which specific signals we are tuning for, how collection is structured, what analysis outputs we expect, how stakeholders will navigate the results, and what recommendation formats leadership needs. Completed Canvases become persistent artifacts that document the intelligence design for a given question and can be revisited, updated, or handed off as priorities evolve.</p>
+</div>
+
+<div class="sscanr-canvas-block">
+  <p><strong>The interactive SSCANR Canvas</strong> is a standalone one-page tool. Open it separately to explore, fill out, or print the full worksheet.</p>
+  <a href="sscanr.html" target="_blank" rel="noopener" class="sscanr-canvas-btn">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    Open Interactive SSCANR Canvas (sscanr.html)
+  </a>
+</div>
+
 </section>
 
 </div><!-- end page-body -->

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSCANR Intelligence OS Canvas</title>
+    <style>
+        :root {
+            --color-cream-50: #fcfcf9;
+            --color-cream-100: #fffdfd;
+            --color-slate-900: #13343b;
+            --color-slate-500: #626c71;
+            --color-teal-500: #21808d;
+            --color-teal-600: #1d7480;
+            --color-brown-600: #5e5240;
+            --color-brown-600-rgb: 94, 82, 64;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-cream-50: #1f2121;
+                --color-cream-100: #262828;
+                --color-slate-900: #f5f5f5;
+                --color-slate-500: #a7a9a9;
+                --color-teal-500: #32b8c6;
+                --color-teal-600: #2da6b2;
+                --color-brown-600: #a7a9a9;
+                --color-brown-600-rgb: 167, 169, 169;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--color-cream-50);
+            color: var(--color-slate-900);
+            padding: 2rem;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: var(--color-teal-500);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .tagline {
+            font-size: 1.25rem;
+            color: var(--color-slate-500);
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: var(--color-slate-500);
+            font-style: italic;
+        }
+
+        .canvas-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .canvas-side {
+            background: var(--color-cream-100);
+            border: 2px solid rgba(var(--color-brown-600-rgb), 0.2);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .canvas-side h2 {
+            color: var(--color-teal-500);
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .framework-block, .worksheet-block {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--color-cream-50);
+            border-left: 4px solid var(--color-teal-500);
+            border-radius: 8px;
+        }
+
+        .framework-block h3, .worksheet-block h3 {
+            color: var(--color-teal-600);
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .framework-block .letter {
+            display: inline-block;
+            background: var(--color-teal-500);
+            color: var(--color-cream-100);
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 2rem;
+            font-weight: 700;
+            margin-right: 0.5rem;
+        }
+
+        .framework-block p {
+            margin-bottom: 0.75rem;
+            color: var(--color-slate-900);
+        }
+
+        .framework-block .example {
+            background: rgba(var(--color-brown-600-rgb), 0.08);
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: var(--color-slate-500);
+            margin-top: 0.5rem;
+        }
+
+        .framework-block .example strong {
+            color: var(--color-slate-900);
+        }
+
+        .worksheet-block textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 0.75rem;
+            border: 1px solid rgba(var(--color-brown-600-rgb), 0.3);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            background: var(--color-cream-100);
+            color: var(--color-slate-900);
+            resize: vertical;
+        }
+
+        .worksheet-block textarea:focus {
+            outline: 2px solid var(--color-teal-500);
+            border-color: var(--color-teal-500);
+        }
+
+        .worksheet-block .prompt {
+            font-size: 0.85rem;
+            color: var(--color-slate-500);
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--color-teal-500);
+            color: var(--color-cream-100);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-teal-600);
+        }
+
+        .btn-secondary {
+            background: rgba(var(--color-brown-600-rgb), 0.12);
+            color: var(--color-slate-900);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(var(--color-brown-600-rgb), 0.2);
+        }
+
+        .footer-note {
+            text-align: center;
+            color: var(--color-slate-500);
+            font-size: 0.9rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(var(--color-brown-600-rgb), 0.2);
+        }
+
+        @media (max-width: 1024px) {
+            .canvas-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            body {
+                padding: 1rem;
+            }
+            .action-buttons {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SSCANR Intelligence OS Canvas</h1>
+            <p class="tagline">The Scanner: Building AI-Native Intelligence for Decision Makers</p>
+            <p class="subtitle">Evolving the Intelligence Cycle for knowledge graphs, AI agents, and continuous learning</p>
+        </header>
+
+        <div class="canvas-wrapper">
+            <!-- LEFT SIDE: Framework Explanation -->
+            <div class="canvas-side">
+                <h2>📖 How SSCANR Works</h2>
+
+                <div class="framework-block">
+                    <h3><span class="letter">S</span> Scope &amp; Strategy</h3>
+                    <p><strong>Define:</strong> What decisions are we informing? What questions must we answer? What does success look like?</p>
+                    <p><strong>Why it matters:</strong> Without ruthless focus, intelligence becomes noise. Start with the decisions, not the data.</p>
+                    <div class="example">
+                        <strong>Berry example:</strong> "Where is premium berry demand emerging fastest in North America?" or "What variety bets should R&amp;D prioritize for 2027 launch?"
+                    </div>
+                </div>
+
+                <div class="framework-block">
+                    <h3><span class="letter">S</span> Sources</h3>
+                    <p><strong>Define:</strong> Where will we listen? What channels, platforms, data streams, and people provide signals?</p>
+                    <p><strong>Why it matters:</strong> Sources are the raw inputs. Most frameworks skip this or bury it in "collection."</p>
+                    <div class="example">
+                        <strong>Berry example:</strong> Retailer POS/panel data, social listening (TikTok, Instagram), patents (USPTO, WIPO), trade press (Produce News), internal sensory trials, competitor websites, ag-tech partnerships.
+                    </div>
+                </div>
+
+                <div class="framework-block">
+                    <h3><span class="letter">S</span> Signals</h3>
+                    <p><strong>Define:</strong> Within those sources, what are we tuned to detect? What patterns, changes, and anomalies matter?</p>
+                    <p><strong>Why it matters:</strong> Separating "what to watch" (signals) from "where to watch" (sources) lets you tune and weight detection.</p>
+                    <div class="example">
+                        <strong>Berry example:</strong> New health claims (fiber, antioxidants), pack-size shifts (single-serve uptick), competitor variety launches, format innovation (freeze-dried, juice blends), sustainability messaging, kids' snack positioning.
+                    </div>
+                </div>
+
+                <div class="framework-block">
+                    <h3><span class="letter">C</span> Collection</h3>
+                    <p><strong>Define:</strong> How do we continuously ingest, normalize, and store data from sources into a shared, clean layer?</p>
+                    <p><strong>Why it matters:</strong> Automation and normalization turn messy inputs into usable intelligence infrastructure.</p>
+                    <div class="example">
+                        <strong>Berry example:</strong> APIs for social/search trends, web scraping for competitor sites, survey ingestion (Qualtrics), manual entry of sensory data, all tagged against a berry ontology (variety × format × claim × region).
+                    </div>
+                </div>
+
+                <div class="framework-block">
+                    <h3><span class="letter">A</span> Analysis</h3>
+                    <p><strong>Define:</strong> How do we transform collected data into patterns, insights, early warnings, and prioritized intelligence?</p>
+                    <p><strong>Why it matters:</strong> This is where AI + analysts collaborate to surface what matters and suppress noise.</p>
+                    <div class="example">
+                        <strong>Berry example:</strong> Clustering claims to detect "berries + gut health" trend acceleration, weighting signals by velocity and competitive intensity, correlating retailer data with social sentiment, flagging when 3+ competitors move into same space.
+                    </div>
+                </div>
+
+                <div class="framework-block">
+                    <h3><span class="letter">N</span> Navigation</h3>
+                    <p><strong>Define:</strong> How do people find, explore, and interrogate what the system knows? (UX, knowledge graph, dashboards, search)</p>
+                    <p><strong>Why it matters:</strong> If insights are buried in decks or spreadsheets, they're not used. Navigation is infrastructure, not afterthought.</p>
+                    <div class="example">
+                        <strong>Berry example:</strong> A berry knowledge graph where you start from "kids' snacks in Europe" and surface: formats, claims, competitors, R&amp;D concepts. Natural-language Q&amp;A: "What are top 3 rising berry claims in Q1 2026?"
+                    </div>
+                </div>
+
+                <div class="framework-block">
+                    <h3><span class="letter">R</span> Recommendations</h3>
+                    <p><strong>Define:</strong> How do we translate insights into clear "do this / don't do this / watch this" options with confidence levels?</p>
+                    <p><strong>Why it matters:</strong> Raw intelligence is useless without actionable recommendations tied back to the original decisions.</p>
+                    <div class="example">
+                        <strong>Berry example:</strong> "Accelerate freeze-dried blueberry R&amp;D for kids' snacks (high confidence: 3 competitors launched, TikTok trending +150%)." OR "Deprioritize juice blends in Europe (low signal: declining retail velocity, no new entrants)."
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE: Worksheet -->
+            <div class="canvas-side">
+                <h2>✏️ Your SSCANR Worksheet</h2>
+
+                <div class="worksheet-block">
+                    <h3><span class="letter">S</span> Scope &amp; Strategy</h3>
+                    <p class="prompt">What 2-3 decisions are you informing? What does success look like?</p>
+                    <textarea id="scope" placeholder="Example: Decide which premium berry format to pilot in North America by Q3 2026. Success = clear go/no-go recommendation backed by consumer + competitive + retailer signals."></textarea>
+                </div>
+
+                <div class="worksheet-block">
+                    <h3><span class="letter">S</span> Sources</h3>
+                    <p class="prompt">List 5-10 key sources you'll monitor. Where will signals come from?</p>
+                    <textarea id="sources" placeholder="Example: Retailer POS, social listening (TikTok, Instagram), USPTO patents, competitor websites, internal consumer research, trade publications..."></textarea>
+                </div>
+
+                <div class="worksheet-block">
+                    <h3><span class="letter">S</span> Signals</h3>
+                    <p class="prompt">What specific patterns/changes are you tuned to detect in those sources?</p>
+                    <textarea id="signals" placeholder="Example: New health claims, pack-size shifts, competitor variety launches, pricing changes, sustainability messaging, format innovation..."></textarea>
+                </div>
+
+                <div class="worksheet-block">
+                    <h3><span class="letter">C</span> Collection</h3>
+                    <p class="prompt">How will you ingest, normalize, and tag data? What's automated vs. manual?</p>
+                    <textarea id="collection" placeholder="Example: API feeds for social/search, web scraping for competitors, survey ingestion via Qualtrics, manual sensory data entry, all tagged to berry ontology (variety × format × claim × region)..."></textarea>
+                </div>
+
+                <div class="worksheet-block">
+                    <h3><span class="letter">A</span> Analysis</h3>
+                    <p class="prompt">How will you weight, cluster, and prioritize signals? What's the analyst + AI split?</p>
+                    <textarea id="analysis" placeholder="Example: AI clustering of claims to detect trends, human scoring of competitive intensity, correlation of retailer velocity with social sentiment, early-warning alerts when 3+ competitors enter same space..."></textarea>
+                </div>
+
+                <div class="worksheet-block">
+                    <h3><span class="letter">N</span> Navigation</h3>
+                    <p class="prompt">How will stakeholders explore and interrogate the intelligence? What's the UX?</p>
+                    <textarea id="navigation" placeholder="Example: Berry knowledge graph with natural-language Q&A, dashboards by region/category, searchable competitive timeline, 'choose your own' exploration from any concept/claim..."></textarea>
+                </div>
+
+                <div class="worksheet-block">
+                    <h3><span class="letter">R</span> Recommendations</h3>
+                    <p class="prompt">How will you frame options and confidence? What does a recommendation look like?</p>
+                    <textarea id="recommendations" placeholder="Example: 'Accelerate X (high confidence: 3 signals converge)' or 'Deprioritize Y (low signal: declining velocity, no new entrants)' with clear decision tie-back and next steps..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn btn-primary" onclick="exportCanvas()">📄 Export as PDF</button>
+            <button class="btn btn-secondary" onclick="saveCanvas()">💾 Save Progress</button>
+            <button class="btn btn-secondary" onclick="loadCanvas()">📂 Load Saved</button>
+            <button class="btn btn-secondary" onclick="clearCanvas()">🗑️ Clear All</button>
+        </div>
+
+        <div class="footer-note">
+            <p><strong>SSCANR Intelligence OS Canvas</strong> | Inspired by the Intelligence Cycle (CIA/FBI), OODA Loop (Boyd), and modern CI frameworks | Designed for AI-native intelligence operations</p>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">Created for Driscoll's Global Consumer &amp; Competitive Intelligence Manager interview | March 2026</p>
+        </div>
+    </div>
+
+    <script>
+        function saveCanvas() {
+            const data = {
+                scope: document.getElementById('scope').value,
+                sources: document.getElementById('sources').value,
+                signals: document.getElementById('signals').value,
+                collection: document.getElementById('collection').value,
+                analysis: document.getElementById('analysis').value,
+                navigation: document.getElementById('navigation').value,
+                recommendations: document.getElementById('recommendations').value,
+                timestamp: new Date().toISOString()
+            };
+            
+            const json = JSON.stringify(data, null, 2);
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'sscanr-canvas-' + new Date().toISOString().split('T')[0] + '.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function loadCanvas() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'application/json';
+            input.onchange = e => {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                reader.onload = event => {
+                    const data = JSON.parse(event.target.result);
+                    document.getElementById('scope').value = data.scope || '';
+                    document.getElementById('sources').value = data.sources || '';
+                    document.getElementById('signals').value = data.signals || '';
+                    document.getElementById('collection').value = data.collection || '';
+                    document.getElementById('analysis').value = data.analysis || '';
+                    document.getElementById('navigation').value = data.navigation || '';
+                    document.getElementById('recommendations').value = data.recommendations || '';
+                };
+                reader.readAsText(file);
+            };
+            input.click();
+        }
+
+        function clearCanvas() {
+            if (confirm('Clear all fields? This cannot be undone unless you saved first.')) {
+                document.getElementById('scope').value = '';
+                document.getElementById('sources').value = '';
+                document.getElementById('signals').value = '';
+                document.getElementById('collection').value = '';
+                document.getElementById('analysis').value = '';
+                document.getElementById('navigation').value = '';
+                document.getElementById('recommendations').value = '';
+            }
+        }
+
+        function exportCanvas() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
